@@ -31,15 +31,20 @@ Android relay URL: `http://<LAN-IP>:3000/frame` for local-network testing, or an
 
 MCP endpoint: `https://<your-host>/mcp` (or local `http://localhost:3000/mcp`). Configure the MCP client with the same Bearer token.
 
-## Deployment
+## Deployment to Render (free test instance)
 
-The repository includes a Dockerfile. Deploy the `nexus-ai-relay` directory to a Node.js 22 container host and configure:
+The repository root contains a Render Blueprint. Open the [one-click deploy page](https://render.com/deploy?repo=https://github.com/Alpharoblox/focus-timer-android), sign in to Render, review the generated service, and select Apply. Render generates `NEXUS_RELAY_TOKEN` automatically. The service uses Render's `RENDER_EXTERNAL_HOSTNAME` for Host validation and provisions HTTPS.
 
-- `NEXUS_RELAY_TOKEN`: a long random secret (never commit it).
-- `ALLOWED_HOST`: the exact hostname used to reach the service.
-- `PORT`: normally supplied by the hosting platform.
+After deployment:
 
-The service is not deployed automatically by GitHub Actions. A hosting account and deployment configuration are still required. The in-memory latest frame is lost when the process restarts, and multiple replicas need shared storage before they can be used together.
+1. Open the service in Render and wait until its deploy is Live.
+2. Copy its public URL. Android relay URL is `https://YOUR-SERVICE.onrender.com/frame`; MCP URL is `https://YOUR-SERVICE.onrender.com/mcp`.
+3. In Render > Environment, reveal/copy `NEXUS_RELAY_TOKEN`. Enter that same secret in the NEXUS AI app's token field and save settings.
+4. Start screen capture in NEXUS AI. The service health endpoint is `https://YOUR-SERVICE.onrender.com/health`.
+
+The free Render instance sleeps after 15 minutes without inbound traffic and may take about a minute to wake. It remains awake while NEXUS sends frames every few seconds. The latest frame is held only in memory and is lost after a restart/sleep; this is suitable for testing, not production.
+
+A hosting account and the user's approval of the deployment are required; ChatGPT cannot create or accept a Render account on the user's behalf. The MCP endpoint uses Bearer-token authentication; configure a compatible MCP client with that token. ChatGPT custom MCP connections are currently limited to Business and Enterprise/Edu workspaces, and setup is web-only, so they are not available from a Free account or the Android app.
 
 ## Privacy and limitations
 
