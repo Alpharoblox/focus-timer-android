@@ -1,20 +1,20 @@
-# Focus Timer
+# NEXUS
 
-A simple native Android focus timer built with Kotlin and Jetpack Compose.
+Free Android Luau script notebook with an AMOLED interface.
 
-## Features
-- 15, 25, 45 and 60 minute presets
-- Start, pause, resume and reset
-- Circular progress indicator
-- Vibration when the timer completes
-- Dark AMOLED-friendly interface
+## Included
+- Local editor and script library
+- Import/export .lua and .txt files
+- Copy, clear, and local persistence
+- Workspace event log
+- No subscription, server, or paid builder required
 
-## Build a free debug APK
-1. Open the **Actions** tab in this repository.
-2. Select **Build Focus Timer APK**.
-3. Press **Run workflow** if it has not started automatically.
-4. Open the completed workflow run.
-5. Under **Artifacts**, download **Focus-Timer-APK**.
-6. Extract the ZIP and install `app-debug.apk` on your Android phone.
+## Build an APK on GitHub
 
-The APK is a debug build for personal installation. No Google Play developer account is required.
+The workflow installs Android platform-tools and the required API/build-tools packages automatically.
+1. Open the repository's Actions tab.
+2. Choose Build NEXUS APK and press Run workflow (or wait for a push build).
+3. Open the completed run and download the NEXUS-debug-APK artifact.
+4. Extract the ZIP and install app-debug.apk on Android.
+
+This is a standalone script organizer. It does not inject into Roblox or execute code in the Roblox client.
