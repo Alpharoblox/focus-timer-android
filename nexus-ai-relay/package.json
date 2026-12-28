@@ -1,0 +1,20 @@
+{
+  "name": "nexus-ai-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/express": "^2.0.2",
+    "@modelcontextprotocol/node": "^2.0.2",
+    "@modelcontextprotocol/server": "^2.3.0",
+    "express": "^5.1.0",
+    "zod": "^4.2.0"
+  }
+}
