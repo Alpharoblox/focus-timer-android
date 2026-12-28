@@ -2,7 +2,7 @@ name: Build NEXUS APK
 on:
   workflow_dispatch:
   push:
-    branches: [ nexus-free ]
+    branches: [ main, nexus-free ]
     paths:
       - 'app/**'
       - 'settings.gradle'
