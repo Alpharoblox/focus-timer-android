@@ -1,18 +1,15 @@
 # NEXUS AI
+Android Roblox companion prototype. No injection into or modification of Roblox.
 
-An independent Android companion prototype for Roblox. It does not modify or inject into the Roblox client.
+## Opt-in screen relay
+- Requires Android MediaProjection permission.
+- Frames are scaled to at most 640 px wide, JPEG encoded, and posted about every 2 seconds.
+- Nothing is sent until the user enters a relay URL and starts capture.
+- HTTPS is required except localhost/private LAN.
+- Optional bearer token is sent in Authorization.
+- POST body is raw JPEG; Content-Type: image/jpeg; X-NEXUS-Frame-Time is Unix milliseconds.
+- Stop in the app ends capture and queued transmission.
 
-## Current prototype
-- Android MediaProjection consent flow.
-- Foreground service with persistent notification.
-- Local frame acquisition to verify screen capture.
-- No frame storage, upload, AI connection, or game-input automation yet.
+The Android sender is implemented. A hosted AI/MCP server is not deployed; ChatGPT cannot receive frames until the user configures a server they control. Protect the endpoint with TLS, authentication and rate limits.
 
-## Build
-Run `gradle --no-daemon assembleDebug` from this directory. The APK is created at `app/build/outputs/apk/debug/app-debug.apk`.
-
-## Planned stages
-1. Validate screen capture on-device.
-2. Add an opt-in, authenticated frame relay to a user-controlled backend.
-3. Connect an AI interface through a remote MCP-compatible service.
-4. Add explicitly user-triggered accessibility controls, with visible status and a kill switch.
+Build: run gradle --no-daemon assembleDebug from this directory.
