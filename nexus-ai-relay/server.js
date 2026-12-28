@@ -6,7 +6,7 @@ import * as z from "zod/v4";
 
 const PORT = Number(process.env.PORT || 3000);
 const TOKEN = process.env.NEXUS_RELAY_TOKEN || "";
-const ALLOWED_HOST = process.env.ALLOWED_HOST || "localhost";
+const ALLOWED_HOST = process.env.ALLOWED_HOST || process.env.RENDER_EXTERNAL_HOSTNAME || "localhost";
 const MAX_FRAME_BYTES = 2 * 1024 * 1024;
 const MAX_FRAME_AGE_MS = 60_000;
 
@@ -117,7 +117,7 @@ const mcpHandler = createMcpHandler(() => {
   );
 
   return server;
-}, { responseMode: "json" });
+});
 
 const nodeMcpHandler = toNodeHandler(mcpHandler);
 app.all("/mcp", requireToken, (req, res) => {
